@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compass — Branding | Rohith M A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Top bar ── */
+    .brand-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem clamp(1.5rem, 5vw, 3.5rem);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: none;
+    }
+
+    .brand-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .brand-back-link:hover { color: #fff; }
+
+    .brand-title-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .brand-title-bar .brand-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .brand-title-bar .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FF2028;
+      margin-top: 3px;
+    }
+
+    /* ── Slides ── */
+    .slides-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      line-height: 0;
+      font-size: 0;
+    }
+
+    .slide-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: top;
+      transform: translateZ(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="brand-back-bar">
+    <a href="index.html#logos" class="brand-back-link">← Back</a>
+    <div class="brand-title-bar">
+      <span class="brand-label">Compass</span>
+      <span class="brand-sub">Brand Identity</span>
+    </div>
+  </div>
+
+  <div class="slides-wrap">
+    <img src="assets/images/compass/compass-slide-01.webp" alt="Compass Branding Slide 1"  class="slide-img" loading="eager">
+    <img src="assets/images/compass/compass-slide-02.webp" alt="Compass Branding Slide 2"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-03.webp" alt="Compass Branding Slide 3"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-04.webp" alt="Compass Branding Slide 4"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-05.webp" alt="Compass Branding Slide 5"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-06.webp" alt="Compass Branding Slide 6"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-07.webp" alt="Compass Branding Slide 7"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-08.webp" alt="Compass Branding Slide 8"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-09.webp" alt="Compass Branding Slide 9"  class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-10.webp" alt="Compass Branding Slide 10" class="slide-img" loading="lazy">
+    <img src="assets/images/compass/compass-slide-11.webp" alt="Compass Branding Slide 11" class="slide-img" loading="lazy">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

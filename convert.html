@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PNG → WebP Converter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    h1 { font-size: 1.3rem; font-weight: 600; color: #fff; }
+    p  { font-size: 0.85rem; color: #666; text-align: center; max-width: 420px; }
+
+    .drop-zone {
+      width: 100%;
+      max-width: 480px;
+      border: 2px dashed #333;
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      color: #555;
+      font-size: 0.9rem;
+    }
+    .drop-zone.over {
+      border-color: #FF2028;
+      background: rgba(255,32,40,0.05);
+      color: #FF2028;
+    }
+    .drop-zone input { display: none; }
+
+    .quality-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #888;
+    }
+    .quality-row input[type=range] { accent-color: #FF2028; width: 160px; }
+    .quality-val { color: #FF2028; font-weight: 700; min-width: 32px; }
+
+    .convert-btn {
+      background: #FF2028;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      transition: background 0.2s;
+    }
+    .convert-btn:hover { background: #cc1a20; }
+
+    #status {
+      font-size: 0.82rem;
+      color: #555;
+      text-align: center;
+    }
+    #status.success { color: #4caf50; }
+    #status.error   { color: #FF2028; }
+
+    #preview {
+      max-width: 480px;
+      max-height: 260px;
+      border-radius: 10px;
+      display: none;
+      object-fit: contain;
+      border: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PNG → WebP Converter</h1>
+  <p>Drop any PNG from your portfolio — the browser converts it to WebP and downloads it automatically. No internet needed.</p>
+
+  <div class="drop-zone" id="dropZone">
+    <input type="file" id="fileInput" accept="image/png,image/jpeg">
+    Click to choose a PNG — or drag & drop it here
+  </div>
+
+  <img id="preview" alt="Preview">
+
+  <div class="quality-row">
+    <span>Quality:</span>
+    <input type="range" id="quality" min="50" max="100" value="85">
+    <span class="quality-val" id="qualityVal">85%</span>
+  </div>
+
+  <button class="convert-btn" id="convertBtn">Convert & Download WebP</button>
+  <div id="status"></div>
+
+  <script>
+    const dropZone   = document.getElementById('dropZone');
+    const fileInput  = document.getElementById('fileInput');
+    const convertBtn = document.getElementById('convertBtn');
+    const qualityEl  = document.getElementById('quality');
+    const qualityVal = document.getElementById('qualityVal');
+    const preview    = document.getElementById('preview');
+    const status     = document.getElementById('status');
+
+    let currentFile = null;
+
+    // Quality slider
+    qualityEl.addEventListener('input', () => {
+      qualityVal.textContent = qualityEl.value + '%';
+    });
+
+    // Click to open
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    // Drag & drop
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('over');
+      const file = e.dataTransfer.files[0];
+      if (file) loadFile(file);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files[0]) loadFile(fileInput.files[0]);
+    });
+
+    function loadFile(file) {
+      currentFile = file;
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        convertBtn.style.display = 'inline-block';
+        dropZone.textContent = '✓ ' + file.name;
+        status.textContent = '';
+        status.className = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    convertBtn.addEventListener('click', () => {
+      if (!currentFile) return;
+
+      status.textContent = 'Converting…';
+      status.className = '';
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width  = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+
+        const quality = parseInt(qualityEl.value) / 100;
+        canvas.toBlob(blob => {
+          if (!blob) {
+            status.textContent = 'Conversion failed — your browser may not support WebP encoding.';
+            status.className = 'error';
+            return;
+          }
+
+          // Build filename: replace extension with .webp
+          const baseName = currentFile.name.replace(/\.[^.]+$/, '');
+          const url  = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href     = url;
+          link.download = baseName + '.webp';
+          link.click();
+          URL.revokeObjectURL(url);
+
+          const originalKB = Math.round(currentFile.size / 1024);
+          const webpKB     = Math.round(blob.size / 1024);
+          const saving     = Math.round((1 - blob.size / currentFile.size) * 100);
+
+          status.textContent = `✓ Done! Original: ${originalKB} KB → WebP: ${webpKB} KB (${saving}% smaller)`;
+          status.className = 'success';
+        }, 'image/webp', quality);
+      };
+      img.src = URL.createObjectURL(currentFile);
+    });
+  </script>
+</body>
+</html>

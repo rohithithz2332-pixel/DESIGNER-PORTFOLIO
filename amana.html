@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amana — Branding | Rohith M A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Top bar ── */
+    .brand-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem clamp(1.5rem, 5vw, 3.5rem);
+      border-bottom: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .brand-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .brand-back-link:hover { color: #fff; }
+
+    .brand-title-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .brand-title-bar .brand-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .brand-title-bar .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FF2028;
+      margin-top: 3px;
+    }
+
+    .image-viewer {
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      line-height: 0;
+      font-size: 0;
+    }
+
+    .branding-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: top;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="brand-back-bar">
+    <a href="index.html#logos" class="brand-back-link">← Back</a>
+    <div class="brand-title-bar">
+      <span class="brand-label">Amana</span>
+      <span class="brand-sub">Brand Identity</span>
+    </div>
+  </div>
+
+  <!-- Scrollable image -->
+  <div class="image-viewer">
+    <img
+      src="assets/images/amana-branding.webp"
+      alt="Amana Brand Identity"
+      class="branding-img"
+    >
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

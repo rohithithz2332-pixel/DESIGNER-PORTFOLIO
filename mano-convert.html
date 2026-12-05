@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mano PNG → WebP Batch Converter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000; color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 3rem 2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    h1 { font-size: 1.2rem; color: #fff; }
+    p  { font-size: 0.82rem; color: #555; text-align: center; max-width: 480px; }
+    .btn {
+      background: #FF2028; color: #fff; border: none;
+      border-radius: 10px; padding: 0.8rem 2.5rem;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:disabled { background: #333; cursor: default; }
+    .log {
+      width: 100%; max-width: 540px; background: #0d0d0d;
+      border: 1px solid #222; border-radius: 10px;
+      padding: 1rem 1.2rem; font-size: 0.78rem; color: #666;
+      display: flex; flex-direction: column; gap: 0.4rem;
+      min-height: 120px;
+    }
+    .log .ok  { color: #4caf50; }
+    .log .err { color: #FF2028; }
+    .note { font-size: 0.75rem; color: #444; text-align: center; max-width: 480px; }
+  </style>
+</head>
+<body>
+  <h1>Mano Branding — PNG → WebP Batch Converter</h1>
+  <p>Converts all 6 slide PNGs to WebP at 85% quality. Each file downloads automatically. Then place them in <code>assets/images/mano/</code>.</p>
+  <button class="btn" id="startBtn" onclick="runAll()">Convert All &amp; Download</button>
+  <div class="log" id="log"><span style="color:#333">Press the button to start…</span></div>
+  <p class="note">Files will download one by one — allow multiple downloads in your browser if prompted.</p>
+
+  <script>
+    // Slide PNGs in order — relative path from this HTML file
+    const BASE = 'assets/images/portfolio workssssss/logos/mano variables/BRNDING/';
+    const slides = [
+      { name: 'SLIDE 1.png',  out: 'mano-slide-1.webp' },
+      { name: 'SLIDE  2.png', out: 'mano-slide-2.webp' },
+      { name: 'SLIDE  3.png', out: 'mano-slide-3.webp' },
+      { name: 'SLIDE  5.png', out: 'mano-slide-5.webp' },
+      { name: 'SLIDE 7.png',  out: 'mano-slide-7.webp' },
+      { name: 'SLIDE  8.png', out: 'mano-slide-8.webp' },
+      { name: 'SLIDE 9.png',  out: 'mano-slide-9.webp' },
+    ];
+
+    const log = document.getElementById('log');
+    const btn = document.getElementById('startBtn');
+
+    function addLog(msg, cls) {
+      const el = document.createElement('span');
+      el.className = cls || '';
+      el.textContent = msg;
+      if (log.querySelector('span[style]')) log.innerHTML = '';
+      log.appendChild(el);
+    }
+
+    function loadImage(src) {
+      return new Promise((res, rej) => {
+        const img = new Image();
+        img.onload = () => res(img);
+        img.onerror = () => rej(new Error('Failed: ' + src));
+        img.src = src;
+      });
+    }
+
+    function toWebP(img, quality) {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return new Promise(res => c.toBlob(res, 'image/webp', quality));
+    }
+
+    function download(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    async function runAll() {
+      btn.disabled = true;
+      log.innerHTML = '';
+      addLog('Starting batch conversion…');
+
+      for (const slide of slides) {
+        try {
+          addLog(`⏳ Converting ${slide.name}…`);
+          const img  = await loadImage(BASE + slide.name);
+          const blob = await toWebP(img, 0.85);
+          download(blob, slide.out);
+          const kb = Math.round(blob.size / 1024);
+          addLog(`✓ ${slide.out} — ${kb} KB`, 'ok');
+          await new Promise(r => setTimeout(r, 600)); // small delay between downloads
+        } catch(e) {
+          addLog(`✗ ${slide.name} — ${e.message}`, 'err');
+        }
+      }
+
+      addLog('Done! Move the downloaded files into assets/images/mano/', 'ok');
+      btn.disabled = false;
+    }
+  </script>
+</body>
+</html>

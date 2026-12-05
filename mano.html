@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mano — Branding | Rohith M A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Top bar ── */
+    .brand-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem clamp(1.5rem, 5vw, 3.5rem);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: none;
+    }
+
+    .brand-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .brand-back-link:hover { color: #fff; }
+
+    .brand-title-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .brand-title-bar .brand-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .brand-title-bar .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FF2028;
+      margin-top: 3px;
+    }
+
+    /* ── Slides container ── */
+    .slides-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      line-height: 0;
+      font-size: 0;
+    }
+
+    /* ── Image slides ── */
+    .slide-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: top;
+      will-change: auto;
+      transform: translateZ(0);
+    }
+
+    /* ── Video slides ── */
+    .slide-video-wrap {
+      width: 100%;
+      position: relative;
+      background: #000;
+      line-height: 0;
+      font-size: 0;
+    }
+
+    .slide-video {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: top;
+      transform: translateZ(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="brand-back-bar">
+    <a href="index.html#logos" class="brand-back-link">← Back</a>
+    <div class="brand-title-bar">
+      <span class="brand-label">Mano</span>
+      <span class="brand-sub">Brand Identity</span>
+    </div>
+  </div>
+
+  <!-- Slides in order 1–10 -->
+  <div class="slides-wrap">
+
+    <!-- SLIDE 1 — Image -->
+    <img src="assets/images/mano/mano-slide-1.png" alt="Mano Branding Slide 1" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 2 — Image -->
+    <img src="assets/images/mano/mano-slide-2.png" alt="Mano Branding Slide 2" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 3 — Image -->
+    <img src="assets/images/mano/mano-slide-3.png" alt="Mano Branding Slide 3" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 4 — Video -->
+    <div class="slide-video-wrap">
+      <video
+        class="slide-video"
+        src="assets/images/portfolio workssssss/logos/mano variables/BRNDING/SLIDE 4.mp4"
+        autoplay muted loop playsinline
+        loading="lazy"
+      ></video>
+    </div>
+
+    <!-- SLIDE 5 — Image -->
+    <img src="assets/images/mano/mano-slide-5.png" alt="Mano Branding Slide 5" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 6 — Video -->
+    <div class="slide-video-wrap">
+      <video
+        class="slide-video"
+        src="assets/images/portfolio workssssss/logos/mano variables/BRNDING/SLIDE 6.mp4"
+        autoplay muted loop playsinline
+        loading="lazy"
+      ></video>
+    </div>
+
+    <!-- SLIDE 7 — Image -->
+    <img src="assets/images/mano/mano-slide-7.png" alt="Mano Branding Slide 7" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 8 — Image -->
+    <img src="assets/images/mano/mano-slide-8.png" alt="Mano Branding Slide 8" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 9 — Image -->
+    <img src="assets/images/mano/mano-slide-9.png" alt="Mano Branding Slide 9" class="slide-img" loading="lazy">
+
+    <!-- SLIDE 10 — Video -->
+    <div class="slide-video-wrap">
+      <video
+        class="slide-video"
+        src="assets/images/portfolio workssssss/logos/mano variables/BRNDING/SLIDE 10.mp4"
+        autoplay muted loop playsinline
+        loading="lazy"
+      ></video>
+    </div>
+
+  </div>
+
+  <script>
+    // Intersection Observer — fade each slide in as it enters viewport
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Auto-play video when it enters view
+          if (entry.target.tagName === 'VIDEO') {
+            entry.target.play().catch(() => {});
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.slide-img, .slide-video').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
